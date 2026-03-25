@@ -19,13 +19,13 @@ public class ReadFromTextFile {
         String filePath = "employee_data.txt";
         File file = new File(filePath);
 
-        // Step 6.2: Validate if the file exists and is readable
+        //  Validate if the file exists and is readable
         if (!file.exists() || !file.canRead()) {
             System.out.println("Error: The file 'employee_data.txt' was not found or is not readable.");
             return;
         }
 
-        // Step 3.1: Use BufferedReader to read the file efficiently
+        //  Use BufferedReader to read the file efficiently
         try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
             String line;
             System.out.println("========================================");
@@ -33,13 +33,13 @@ public class ReadFromTextFile {
             System.out.println("========================================");
 
             while ((line = reader.readLine()) != null) {
-                // Step 3.2: Parse name and gross salary (split by comma)
+                //  Parse name and gross salary (split by comma)
                 String[] data = line.split(",");
                 if (data.length == 2) {
                     String name = data[0].trim();
                     double gross = Double.parseDouble(data[1].trim());
 
-                    // Step 3.4b: Ensure salary values are positive
+                    //  Ensure salary values are positive
                     if (gross > 0) {
                         processEmployee(name, gross);
                     } else {
@@ -53,7 +53,7 @@ public class ReadFromTextFile {
         }
     }
 
-    // Integrated Payroll Logic from Task 9 (Step 4)
+    // Integrated Payroll Logic from Task 9 
     public static void processEmployee(String name, double gross) {
         double sss = gross * 0.045;
         double philhealth = gross * 0.025;
@@ -62,7 +62,7 @@ public class ReadFromTextFile {
         double totalDeductions = sss + philhealth + pagibig + tax;
         double netPay = gross - totalDeductions;
 
-        // Step 5: Display Summary for each employee
+        //  Display Summary for each employee
         System.out.println("Employee: " + name);
         System.out.println(" Gross Salary     : PHP " + String.format("%.2f", gross));
         System.out.println(" Total Deductions : PHP " + String.format("%.2f", totalDeductions));
