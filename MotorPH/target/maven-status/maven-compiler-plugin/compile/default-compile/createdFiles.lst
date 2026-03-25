@@ -1,0 +1,6 @@
+com\mycompany\motorph\MotorPH.class
+com\mycompany\motorph\AttendanceRecord.class
+ReadFromTextFile.class
+SemiMonthlySalary.class
+com\mycompany\motorph\Employee.class
+ComputeDeductions.class
